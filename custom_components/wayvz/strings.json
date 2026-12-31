@@ -1,0 +1,134 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect WAYVZ SMS",
+        "description": "WAYVZ is a global SMS API with direct carrier routes. Paste an API key from your WAYVZ account. A key starting with sk_test_ is a free sandbox key: nothing is delivered or charged. No account yet? Sign up at {signup_url}. API reference: {docs_url}",
+        "data": {
+          "api_key": "API key",
+          "sender": "Default sender"
+        },
+        "data_description": {
+          "api_key": "Starts with sk_live_ (real messages) or sk_test_ (sandbox).",
+          "sender": "The name or number your messages come from: up to 11 letters or digits, or a number of up to 15 digits."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Update the WAYVZ API key",
+        "description": "The saved API key no longer works. Paste a new one.",
+        "data": {
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "WAYVZ did not accept this API key. Check that it was copied in full and has not been revoked.",
+      "invalid_key_format": "An API key starts with sk_live_ or sk_test_.",
+      "invalid_sender": "Use up to 11 letters or digits, or a number of up to 15 digits.",
+      "ip_not_allowed": "Your WAYVZ account only accepts this live key from listed IP addresses. Add your Home Assistant IP address to the allowlist, or use another key.",
+      "cannot_connect": "Could not reach the WAYVZ API. Check your internet connection and try again.",
+      "unknown": "Something unexpected went wrong. Check the logs and try again."
+    },
+    "abort": {
+      "already_configured": "This API key is already set up.",
+      "reauth_successful": "The API key was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "WAYVZ SMS options",
+        "data": {
+          "sender": "Default sender",
+          "recipients": "Notify entity recipients"
+        },
+        "data_description": {
+          "sender": "Used when an action does not name a sender: up to 11 letters or digits, or a number of up to 15 digits.",
+          "recipients": "International numbers that receive messages sent to the SMS notify entity, for example +971501234567."
+        }
+      }
+    },
+    "error": {
+      "invalid_sender": "Use up to 11 letters or digits, or a number of up to 15 digits.",
+      "invalid_number": "Each recipient must be an international number with 6 to 15 digits, written with +, 00 or as plain digits."
+    }
+  },
+  "entity": {
+    "notify": {
+      "sms": {
+        "name": "SMS"
+      }
+    }
+  },
+  "services": {
+    "send_sms": {
+      "name": "Send SMS",
+      "description": "Sends a text message to one or more phone numbers through WAYVZ.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "The WAYVZ account to send with. Only needed when more than one is set up."
+        },
+        "target": {
+          "name": "Phone numbers",
+          "description": "International numbers to send to, for example +971501234567."
+        },
+        "message": {
+          "name": "Message",
+          "description": "The text to send, up to 1,600 characters."
+        },
+        "sender": {
+          "name": "Sender",
+          "description": "Overrides the default sender for this message: up to 11 letters or digits, or a number of up to 15 digits."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "WAYVZ did not accept the API key. Update it from the integration page."
+    },
+    "cannot_connect": {
+      "message": "Could not reach the WAYVZ API: {error}"
+    },
+    "api_error": {
+      "message": "WAYVZ could not send the message: {error}"
+    },
+    "all_rejected": {
+      "message": "WAYVZ rejected every number in this message: {error}"
+    },
+    "invalid_sender": {
+      "message": "The sender \"{sender}\" is not valid. Use up to 11 letters or digits, or a number of up to 15 digits."
+    },
+    "invalid_number": {
+      "message": "\"{number}\" is not a valid international phone number."
+    },
+    "no_recipients": {
+      "message": "No phone numbers were given."
+    },
+    "no_default_recipients": {
+      "message": "The SMS notify entity has no recipients. Add them in the integration options, or use the wayvz.send_sms action."
+    },
+    "too_many_recipients": {
+      "message": "A message can go to at most {max} numbers at once."
+    },
+    "empty_message": {
+      "message": "The message is empty."
+    },
+    "message_too_long": {
+      "message": "The message is longer than {max} characters."
+    },
+    "entry_not_found": {
+      "message": "No WAYVZ account with the ID {entry_id} was found."
+    },
+    "entry_not_loaded": {
+      "message": "The WAYVZ account {entry_id} is not loaded."
+    },
+    "no_loaded_entry": {
+      "message": "No WAYVZ account is set up and loaded."
+    },
+    "entry_required": {
+      "message": "More than one WAYVZ account is set up. Choose the account to send with."
+    }
+  }
+}

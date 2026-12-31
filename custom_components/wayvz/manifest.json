@@ -1,0 +1,12 @@
+{
+  "domain": "wayvz",
+  "name": "WAYVZ SMS",
+  "codeowners": ["@hfaresent85"],
+  "config_flow": true,
+  "documentation": "https://github.com/wayvzgroup/ha-wayvz",
+  "integration_type": "service",
+  "iot_class": "cloud_push",
+  "issue_tracker": "https://github.com/wayvzgroup/ha-wayvz/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

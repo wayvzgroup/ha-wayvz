@@ -1,0 +1,14 @@
+{
+  "entity": {
+    "notify": {
+      "sms": {
+        "default": "mdi:message-text"
+      }
+    }
+  },
+  "services": {
+    "send_sms": {
+      "service": "mdi:message-text-fast"
+    }
+  }
+}
