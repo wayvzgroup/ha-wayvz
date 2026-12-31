@@ -62,3 +62,5 @@ async def test_diagnostics_redacts_key(
     assert diag["key_mode"] == "test"
     assert diag["recipient_count"] == 1
     assert diag["entry"]["data"]["api_key"] == "**REDACTED**"
+    assert diag["entry"]["options"]["sender"] == "**REDACTED**"
+    assert "MyBrand" not in text

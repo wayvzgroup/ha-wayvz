@@ -8,12 +8,13 @@ from homeassistant.components.diagnostics import async_redact_data
 from homeassistant.const import CONF_API_KEY
 from homeassistant.core import HomeAssistant
 
-from .const import CONF_RECIPIENTS, LIVE_KEY_PREFIX, TEST_KEY_PREFIX
+from .const import CONF_RECIPIENTS, CONF_SENDER, LIVE_KEY_PREFIX, TEST_KEY_PREFIX
 
 if TYPE_CHECKING:
     from . import WayvzConfigEntry
 
-TO_REDACT = {CONF_API_KEY, CONF_RECIPIENTS}
+# The sender can be a phone number (up to 15 digits), often the user's own.
+TO_REDACT = {CONF_API_KEY, CONF_RECIPIENTS, CONF_SENDER}
 
 
 async def async_get_config_entry_diagnostics(
