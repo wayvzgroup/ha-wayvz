@@ -9,7 +9,7 @@ The integration adds:
 
 ## Before you start
 
-1. Create a WAYVZ account at <https://api.wayvzgroup.com/signup>.
+1. Create a WAYVZ account at [api.wayvzgroup.com/signup](https://api.wayvzgroup.com/signup?ref=home-assistant).
 2. Copy an API key from your account.
    - Keys starting with `sk_test_` are free sandbox keys. Messages are accepted and tracked, but nothing is delivered and nothing is charged. Use one to try the integration.
    - Keys starting with `sk_live_` send real messages and are charged at the [listed prices](https://api.wayvzgroup.com/pricing).
