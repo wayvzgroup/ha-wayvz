@@ -5,7 +5,8 @@ Send SMS from Home Assistant through [WAYVZ](https://api.wayvzgroup.com), a glob
 The integration adds:
 
 - an **SMS notify entity** that texts a fixed list of numbers, for use with the `notify.send_message` action;
-- a **`wayvz.send_sms` action** that sends to any numbers you name, with an optional sender per message.
+- a **`wayvz.send_sms` action** that sends to any numbers you name, with an optional sender per message;
+- **`wayvz.send_whatsapp_template`** and **`wayvz.send_whatsapp_text`** actions that send WhatsApp messages with the same API key.
 
 ## Before you start
 
@@ -100,6 +101,45 @@ automation:
           message: The home alarm was triggered at {{ now().strftime('%H:%M') }}.
 ```
 
+## WhatsApp
+
+WhatsApp uses the same API key as SMS. Your WAYVZ account needs a connected WhatsApp business number and approved message templates. Set these up in your WAYVZ account first. The SMS default sender is not used for WhatsApp: leave `sender` empty to send from your account's default WhatsApp number, or give the business number to send from.
+
+### Send an approved template (`wayvz.send_whatsapp_template`)
+
+Templates can reach anyone who has agreed to hear from you, at any time.
+
+```yaml
+action: wayvz.send_whatsapp_template
+data:
+  target: "+971501234567"
+  template_name: order_update
+  language: en
+  body_values:
+    - Sara
+    - A-100
+  button_values:
+    - A-100
+```
+
+- `body_values` fill the template's body placeholders in order.
+- `header_text` fills a text header, or `header_link` gives a public https link to the image, video or document for a media header. Use one or the other.
+- `button_values` fill dynamic buttons in order, for example the end of a link or a coupon code.
+- `language` is optional; without it the template's default language is used.
+
+### Send a free-form text (`wayvz.send_whatsapp_text`)
+
+```yaml
+action: wayvz.send_whatsapp_text
+data:
+  target: "+971501234567"
+  message: Your parcel has arrived at the front desk.
+```
+
+WhatsApp only delivers free-form text to people who wrote to your business in the last 24 hours. Other numbers are refused; send them a template instead.
+
+Both actions accept `config_entry_id`, can return a result with `response_variable` like `wayvz.send_sms`, log a warning for each refused number, and fail only when every number is refused.
+
 ## Phone numbers
 
 Write numbers in international format with `+`, `00` or as plain digits, for example `+971501234567`. Spaces, dashes and brackets are removed before sending. A message can go to up to 1,000 numbers at once and can be up to 1,600 characters long; long messages are sent as several parts and charged per part.
@@ -110,6 +150,12 @@ Write numbers in international format with `+`, `00` or as plain digits, for exa
 - **"Only accepts this live key from listed IP addresses".** Your account restricts live keys to an IP allowlist. Add your Home Assistant public IP address in your WAYVZ account.
 - **A number is rejected.** The action logs a warning for each rejected number and fails only when every number is rejected. Rejected numbers are not charged.
 - **Diagnostics.** Download diagnostics from the integration page. The API key and phone numbers are removed from the file.
+
+## Changelog
+
+### 1.1.0
+
+- Added the `wayvz.send_whatsapp_template` and `wayvz.send_whatsapp_text` actions. SMS behaviour is unchanged.
 
 ## Support
 

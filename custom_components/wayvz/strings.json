@@ -82,6 +82,70 @@
           "description": "Overrides the default sender for this message: up to 11 letters or digits, or a number of up to 15 digits."
         }
       }
+    },
+    "send_whatsapp_template": {
+      "name": "Send WhatsApp template",
+      "description": "Sends an approved WhatsApp message template to one or more phone numbers through WAYVZ. Templates reach anyone who has agreed to hear from you.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "The WAYVZ account to send with. Only needed when more than one is set up."
+        },
+        "target": {
+          "name": "Phone numbers",
+          "description": "International numbers to send to, for example +971501234567."
+        },
+        "template_name": {
+          "name": "Template name",
+          "description": "The name of an approved template, for example order_update."
+        },
+        "language": {
+          "name": "Language",
+          "description": "The template language code, for example en or pt_BR. Leave empty to use the template's default language."
+        },
+        "body_values": {
+          "name": "Body values",
+          "description": "Values for the template's body placeholders, in the order they appear in the template."
+        },
+        "header_text": {
+          "name": "Header text",
+          "description": "Value for a text header placeholder. Do not combine with a header media link."
+        },
+        "header_link": {
+          "name": "Header media link",
+          "description": "A public https link to the image, video or document for a media header."
+        },
+        "button_values": {
+          "name": "Button values",
+          "description": "Values for the template's dynamic buttons, in order, for example the end of a link or a coupon code."
+        },
+        "sender": {
+          "name": "Sender",
+          "description": "The WhatsApp business number to send from. Leave empty to use your account's default WhatsApp number."
+        }
+      }
+    },
+    "send_whatsapp_text": {
+      "name": "Send WhatsApp text",
+      "description": "Sends a free-form WhatsApp text through WAYVZ. WhatsApp only delivers it to people who wrote to your business in the last 24 hours; use a template for anyone else.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Account",
+          "description": "The WAYVZ account to send with. Only needed when more than one is set up."
+        },
+        "target": {
+          "name": "Phone numbers",
+          "description": "International numbers to send to, for example +971501234567."
+        },
+        "message": {
+          "name": "Message",
+          "description": "The text to send, up to 4,096 characters."
+        },
+        "sender": {
+          "name": "Sender",
+          "description": "The WhatsApp business number to send from. Leave empty to use your account's default WhatsApp number."
+        }
+      }
     }
   },
   "exceptions": {
@@ -129,6 +193,21 @@
     },
     "entry_required": {
       "message": "More than one WAYVZ account is set up. Choose the account to send with."
+    },
+    "invalid_template_name": {
+      "message": "\"{name}\" is not a valid template name. Use the approved name, in lowercase letters, digits and underscores."
+    },
+    "invalid_language": {
+      "message": "\"{language}\" is not a valid language code. Use a code such as en or pt_BR."
+    },
+    "header_conflict": {
+      "message": "Give either a header text or a header media link, not both."
+    },
+    "header_text_too_long": {
+      "message": "The header text is longer than {max} characters."
+    },
+    "invalid_header_link": {
+      "message": "The header media link \"{link}\" must start with https:// or http://."
     }
   }
 }

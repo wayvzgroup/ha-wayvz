@@ -9,6 +9,12 @@
   "services": {
     "send_sms": {
       "service": "mdi:message-text-fast"
+    },
+    "send_whatsapp_template": {
+      "service": "mdi:whatsapp"
+    },
+    "send_whatsapp_text": {
+      "service": "mdi:whatsapp"
     }
   }
 }

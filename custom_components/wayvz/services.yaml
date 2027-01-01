@@ -23,3 +23,82 @@ send_sms:
       example: "MyBrand"
       selector:
         text:
+
+send_whatsapp_template:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: wayvz
+    target:
+      required: true
+      example: "+971501234567"
+      selector:
+        text:
+          type: tel
+          multiple: true
+    template_name:
+      required: true
+      example: "order_update"
+      selector:
+        text:
+    language:
+      required: false
+      example: "en"
+      selector:
+        text:
+    body_values:
+      required: false
+      example: '["Sara", "A-100"]'
+      selector:
+        text:
+          multiple: true
+    header_text:
+      required: false
+      example: "Order A-100"
+      selector:
+        text:
+    header_link:
+      required: false
+      example: "https://example.com/receipt.pdf"
+      selector:
+        text:
+          type: url
+    button_values:
+      required: false
+      example: '["A-100"]'
+      selector:
+        text:
+          multiple: true
+    sender:
+      required: false
+      example: "+971501234567"
+      selector:
+        text:
+
+send_whatsapp_text:
+  fields:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: wayvz
+    target:
+      required: true
+      example: "+971501234567"
+      selector:
+        text:
+          type: tel
+          multiple: true
+    message:
+      required: true
+      example: "Your order is on its way."
+      selector:
+        text:
+          multiline: true
+    sender:
+      required: false
+      example: "+971501234567"
+      selector:
+        text:

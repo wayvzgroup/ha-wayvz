@@ -1,4 +1,4 @@
-"""Small async client for the WAYVZ SMS API."""
+"""Small async client for the WAYVZ SMS and WhatsApp API."""
 
 from __future__ import annotations
 
@@ -108,3 +108,16 @@ class WayvzClient:
             ]
         }
         return await self._request("POST", "/v1/messages", json=body)
+
+    async def async_send_whatsapp(
+        self, numbers: list[str], content: dict[str, Any], sender: str | None = None
+    ) -> dict[str, Any]:
+        """Send one WhatsApp message (template or text) to one or more numbers."""
+        message: dict[str, Any] = {}
+        if sender:
+            message["sender"] = sender
+        message["destinations"] = [{"to": number} for number in numbers]
+        message["content"] = content
+        return await self._request(
+            "POST", "/v1/whatsapp/messages", json={"messages": [message]}
+        )
